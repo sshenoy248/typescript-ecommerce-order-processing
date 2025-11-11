@@ -1,0 +1,54 @@
+### VSCode REST Client / Insomnia snippets
+@url = https://<PROJECT>.supabase.co
+@anon = <ANON_KEY>
+@user = <USER_JWT>
+
+### Create order (RPC)
+POST {{url}}/rest/v1/rpc/create_order
+apikey: {{anon}}
+Authorization: Bearer {{user}}
+Content-Type: application/json
+Prefer: return=representation
+Idempotency-Key: demo-1
+
+{
+  "p_currency":"USD",
+  "p_idempotency_key":"demo-1",
+  "p_items":[
+    {"product_id":11,"sku":"TSHIRT-BLK-M","unit_price_cents":1999,"quantity":2},
+    {"product_id":22,"sku":"MUG-STD","unit_price_cents":1299,"quantity":1}
+  ]
+}
+
+### Get order with items
+GET {{url}}/rest/v1/orders?id=eq.1&select=*,order_items(*)
+apikey: {{anon}}
+Authorization: Bearer {{user}}
+
+### List orders by status
+GET {{url}}/rest/v1/orders?status=eq.PENDING&select=id,status,total_amount_cents,created_at
+apikey: {{anon}}
+Authorization: Bearer {{user}}
+
+### Update status (RPC)
+POST {{url}}/rest/v1/rpc/update_order_status
+apikey: {{anon}}
+Authorization: Bearer {{user}}
+Content-Type: application/json
+Prefer: return=representation
+
+{
+  "p_order_id": 1,
+  "p_to_status": "SHIPPED"
+}
+
+### Cancel (RPC)
+POST {{url}}/rest/v1/rpc/cancel_order
+apikey: {{anon}}
+Authorization: Bearer {{user}}
+Content-Type: application/json
+Prefer: return=representation
+
+{
+  "p_order_id": 1
+}
